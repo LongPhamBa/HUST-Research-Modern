@@ -1,0 +1,66 @@
+\ProvidesPackage{hust-modern}[2026/12/27 Research Modern 1.0]
+\RequirePackage{booktabs,tabularx,amsmath}
+\def\HRred{red}
+\ifx\hust@colname\HRred\def\HRvariant{Red}\else\def\HRvariant{Blue}\fi
+\definecolor{HRink}{HTML}{20232A}
+\definecolor{HRgray}{HTML}{424B58}
+\definecolor{HRmuted}{HTML}{626B78}
+\setsansfont{Lato}[Path=fonts/,UprightFont=Lato-Regular.ttf,BoldFont=Lato-Bold.ttf,ItalicFont=Lato-Italic.ttf,BoldItalicFont=Lato-BoldItalic.ttf]
+\setbeamercolor{normal text}{fg=HRink,bg=white}
+\setbeamercolor{structure}{fg=hustmain}
+\setbeamercolor{alerted text}{fg=hustmain}
+\setbeamercolor{block title}{fg=hustmain}
+\setbeamercolor{block body}{fg=HRgray}
+\setbeamerfont{block title}{series=\bfseries}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\small\textbullet}
+\setbeamertemplate{itemize subitem}{\scriptsize\textendash}
+\newcommand{\HRpt}[1]{\fontsize{#1pt}{\fpeval{#1*1.24}pt}\selectfont}
+\newcommand{\HRlabel}[1]{{\color{hustmain}\HRpt{6.6}\bfseries #1\par}}
+\newcommand{\HRheading}[1]{{\HRpt{10}\bfseries\color{HRink}#1\par}\vspace{1.4mm}}
+\newcommand{\HRmetric}[2]{{\HRpt{23}\bfseries\color{hustmain}#1\par}\vspace{1mm}{\HRpt{8.6}\color{HRgray}#2\par}}
+\newcommand{\HRpoint}[3]{{\HRpt{26}\bfseries\color{hustmain}#1\par}\vspace{3mm}\HRheading{#2}{\HRpt{8.6}\color{HRgray}#3\par}}
+\newcommand{\HRpair}[3][.48]{\begin{columns}[T,onlytextwidth]\begin{column}{#1\textwidth}\raggedright #2\end{column}\begin{column}{\dimexpr\textwidth-#1\textwidth-5mm\relax}\raggedright #3\end{column}\end{columns}}
+\newcommand{\HRthree}[3]{\begin{columns}[T,onlytextwidth]\begin{column}{.307\textwidth}\raggedright #1\end{column}\begin{column}{.307\textwidth}\raggedright #2\end{column}\begin{column}{.307\textwidth}\raggedright #3\end{column}\end{columns}}
+\newcommand{\HRimage}[2][5cm]{\parbox[c][#1][c]{\linewidth}{\centering\includegraphics[width=\linewidth,height=#1,keepaspectratio]{#2}}}
+\newcommand{\HRcaption}[1]{\par\vspace{1mm}{\HRpt{8}\color{HRgray}#1\par}}
+\newcommand{\HRtop}[1]{\rowcolor{hustmain}\textcolor{white}{\bfseries #1}}
+\newcommand{\HRcell}[1]{\cellcolor{hustmain!8}\textcolor{hustmain}{\bfseries #1}}
+\newcommand{\HRth}[1]{\textcolor{white}{\bfseries #1}}
+\newcommand{\HRmath}[1]{{\color{hustmain}\large\[#1\]}}
+\newcommand{\HRsource}{\insertshorttitle}
+\newcommand{\HRsection}{\insertsectionhead}
+\newcommand{\HRnumber}{\insertframenumber}
+\newcommand{\HRnode}[3]{\node[anchor=north west,inner sep=0pt] at ([xshift=#1mm,yshift=-#2mm]current page.north west){#3};}
+\setbeamertemplate{background}{%
+\ifbeamer@plainframe\else
+\begin{tikzpicture}[remember picture,overlay]
+\fill[hustmain](current page.north west) rectangle ++(16,-.35);
+\fill[hustamber]([yshift=-4.25mm]current page.north west) rectangle ++(16,-.0625);
+\HRnode{3.4}{81.25}{\includegraphics[height=6.9mm]{assets/mark.png}}
+\fill[hustmain]([xshift=10.25mm,yshift=-82.5mm]current page.north west) rectangle ++(14.6,-.025);
+\end{tikzpicture}\fi}
+\setbeamertemplate{footline}{\vbox to 9mm{\vskip2.8mm\hbox to \paperwidth{\hskip10.3mm{\HRpt{5.8}\color{HRmuted}\HRsource}\hfill{\HRpt{6.5}\color{hustmain}\bfseries\HRnumber}\hskip4.4mm}\vfil}}
+\setbeamertemplate{frametitle}{\nointerlineskip\vbox to 21mm{\vskip7.1mm\HRlabel{\HRsection}\vskip.6mm{\HRpt{15.4}\bfseries\color{HRink}\insertframetitle\par}\vfil}}
+\newenvironment{HRslide}[3]{\def\HRsection{#1}\def\HRsource{#3}\begin{frame}[environment=HRslide]{#2}\raggedright\HRpt{8.8}}{\end{frame}}
+\newcommand{\HRwelcome}{\begin{frame}[plain]\begin{tikzpicture}[remember picture,overlay]\HRnode{0}{0}{\includegraphics[width=\paperwidth,height=\paperheight]{assets/\HRvariant-welcome.png}}\end{tikzpicture}\end{frame}}
+\newcommand{\HRring}{\HRnode{0}{0}{\includegraphics[width=\paperwidth,height=\paperheight]{assets/\HRvariant-ring.png}}\HRnode{10.5}{6.9}{\includegraphics[width=43mm]{assets/logo.png}}}
+\newcommand{\HRcover}[4]{\begin{frame}[plain]\begin{tikzpicture}[remember picture,overlay]\HRring
+\HRnode{10.6}{30}{\parbox{99mm}{\raggedright\color{hustmain}\HRpt{20}\bfseries #1\par\vskip3mm\color{HRink}\HRpt{12}#2}}
+\HRnode{10.8}{62}{\parbox{88mm}{\HRpt{9.6}\bfseries #3\par\vskip1.5mm\HRpt{8}\mdseries #4}}
+\end{tikzpicture}\end{frame}}
+\newcommand{\HRdivider}[3]{\begin{frame}[plain]\begin{tikzpicture}[remember picture,overlay]\HRring
+\HRnode{10.6}{31}{\parbox{101mm}{\raggedright\HRlabel{#1}\vskip3mm{\HRpt{23}\bfseries #2\par}\vskip3mm\HRpt{10}#3}}
+\end{tikzpicture}\end{frame}}
+\definecolor{HRthanks}{HTML}{C00000}
+\newcommand{\HRclose}[2]{\begin{frame}[plain]\begin{tikzpicture}[remember picture,overlay]
+\HRnode{0}{0}{\includegraphics[width=\paperwidth,height=\paperheight]{assets/\HRvariant-end.png}}
+\node[anchor=center,inner sep=0pt,align=center,text width=95mm] at ([xshift=111.5mm,yshift=-42.3mm]current page.north west){\ifx\hust@colname\HRred\color{HRthanks}\else\color{hustmain}\fi\HRpt{29}\bfseries #1\ifstrempty{#2}{}{\\[2mm]{\HRpt{11}\mdseries #2}}};
+\node[anchor=south east,inner sep=0pt] at ([xshift=-5.2mm,yshift=1mm]current page.south east){\HRpt{6.5}\bfseries\color{hustmain}\HRnumber};
+\end{tikzpicture}\end{frame}}
+\setbeamertemplate{title page}{\begin{tikzpicture}[remember picture,overlay]\HRring
+\HRnode{10.6}{31}{\parbox{98mm}{\raggedright{\color{hustmain}\HRpt{18}\bfseries\inserttitle\par}\vskip3mm\HRpt{11}\insertsubtitle}}
+\HRnode{10.6}{63}{\parbox{92mm}{\HRpt{9}\insertauthor\par\insertinstitute\par\insertdate}}
+\end{tikzpicture}}
+\endinput

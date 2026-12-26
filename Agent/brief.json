@@ -1,0 +1,131 @@
+{
+  "color": "Blue",
+  "slides": [
+    {
+      "layout": "cover",
+      "title": "Học điều khiển robot",
+      "subtitle": "OpenVLA-OFT và PointZero",
+      "author": "Phạm Bá Long",
+      "affiliation": "ProjectXYaZ, VLA",
+      "notes": "Hai phần đầu trình bày tài liệu nghiên cứu. Phần cuối là tiến độ dự án."
+    },
+    {
+      "layout": "contributions",
+      "section": "01   /   OPENVLA-OFT",
+      "title": "OFT thay đổi cách robot dự đoán hành động",
+      "source": "Báo cáo OpenVLA-OFT, 12/03/2026, trang 6–7",
+      "number1": "01",
+      "heading1": "Giải mã song song",
+      "body1": "Mô hình dự đoán cả chuỗi hành động trong một lần suy luận.",
+      "number2": "02",
+      "heading2": "Hành động liên tục",
+      "body2": "Mạng MLP dự đoán trực tiếp giá trị thực cho từng thành phần của hành động.",
+      "number3": "03",
+      "heading3": "Hồi quy L1",
+      "body3": "Mô hình học bằng cách giảm sai lệch tuyệt đối giữa dự đoán và hành động mẫu.",
+      "notes": "Giải thích từng thay đổi trước khi đối chiếu với OpenVLA."
+    },
+    {
+      "layout": "comparison",
+      "section": "01   /   OPENVLA-OFT",
+      "title": "So sánh OpenVLA và OpenVLA-OFT",
+      "source": "Báo cáo OpenVLA-OFT, 12/03/2026, trang 6",
+      "table": [
+        [
+          "Thành phần",
+          "OpenVLA",
+          "OpenVLA-OFT"
+        ],
+        [
+          "Giải mã",
+          "Sinh từng token tuần tự",
+          "Dự đoán song song"
+        ],
+        [
+          "Biểu diễn hành động",
+          "256 mức cho mỗi chiều",
+          "Giá trị liên tục từ MLP"
+        ],
+        [
+          "Hàm mất mát",
+          "Cross-entropy",
+          "L1"
+        ]
+      ],
+      "notes": "Đọc theo hàng để thấy tác động của mỗi lựa chọn thiết kế."
+    },
+    {
+      "layout": "architecture",
+      "section": "02   /   POINTZERO",
+      "title": "PointZero kết hợp ảnh và quỹ đạo như thế nào?",
+      "source": "Duisterhof và cộng sự, PointZero (2026), hình 2, mục 4",
+      "heading1": "Đặc trưng ảnh",
+      "body1": "DINOv2 trích xuất đặc trưng. Perceiver-IO nén chúng để giảm bộ nhớ.",
+      "heading2": "Quỹ đạo điểm",
+      "body2": "Transformer kết hợp vị trí ban đầu với quỹ đạo mẫu để khử nhiễu dự đoán.",
+      "images": [
+        "../LaTeX/assets/image2.png"
+      ],
+      "notes": "Phân biệt đặc trưng ảnh với dữ liệu quỹ đạo dùng làm điều kiện."
+    },
+    {
+      "layout": "results",
+      "section": "02   /   POINTZERO",
+      "title": "Sai số dự đoán trên sáu vật thể",
+      "source": "Duisterhof và cộng sự, PointZero (2026), bảng 2. Đơn vị MDE là cm, giá trị thấp hơn cho thấy sai số nhỏ hơn.",
+      "metric": "4/6",
+      "body": "trường hợp có sai số thấp hơn PGND khi tinh chỉnh PointZero.",
+      "caveat": "Hai mô hình có cùng sai số trên túi giấy. PGND dự đoán tốt hơn trên hộp.",
+      "table": [
+        [
+          "Vật thể",
+          "PGND",
+          "Từ đầu",
+          "Tinh chỉnh"
+        ],
+        [
+          "Bánh mì",
+          "2,0",
+          "4,2",
+          "1,5"
+        ],
+        [
+          "Túi giấy",
+          "1,6",
+          "4,2",
+          "1,6"
+        ],
+        [
+          "Vải",
+          "4,5",
+          "5,6",
+          "4,0"
+        ],
+        [
+          "Hộp",
+          "2,2",
+          "3,7",
+          "2,4"
+        ],
+        [
+          "Dây",
+          "3,9",
+          "9,3",
+          "3,3"
+        ],
+        [
+          "Thú bông",
+          "4,3",
+          "7,3",
+          "3,9"
+        ]
+      ],
+      "notes": "PointZero-FT có sai số cao hơn PGND trên hộp và bằng PGND trên túi giấy."
+    },
+    {
+      "layout": "closing",
+      "title": "Thank you!",
+      "notes": "Mời người nghe đặt câu hỏi."
+    }
+  ]
+}

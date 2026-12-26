@@ -1,0 +1,121 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme[style=modern,color=blue]{HUST}
+\begin{document}
+
+% 1 / welcome
+\HRwelcome
+% Mở đầu buổi báo cáo.
+
+% 2 / cover
+\HRcover{Học điều khiển robot}{OpenVLA-OFT và PointZero}{Phạm Bá Long}{ProjectXYaZ, VLA}
+% Hai phần đầu trình bày tài liệu nghiên cứu. Phần cuối là tiến độ dự án.
+
+% 3 / agenda
+\begin{HRslide}{NỘI DUNG}{Ba câu hỏi nghiên cứu}{ProjectXYaZ và PointZero}
+\HRpair[.095]{{\HRpt{16}\bfseries\color{hustmain}01}}{\HRheading{OpenVLA-OFT}Làm thế nào để robot dự đoán nhiều hành động cùng lúc?}
+\par\vspace{5mm}
+\HRpair[.095]{{\HRpt{16}\bfseries\color{hustmain}02}}{\HRheading{PointZero}Từ một vài điểm đã biết, có thể suy ra chuyển động của cả vật thể?}
+\par\vspace{5mm}
+\HRpair[.095]{{\HRpt{16}\bfseries\color{hustmain}03}}{\HRheading{Thí nghiệm Pi0}Đường cong huấn luyện trên PushT cho biết điều gì?}
+\end{HRslide}
+% Phân biệt kết quả trong bài báo với tiến độ thực nghiệm của nhóm.
+
+% 4 / contributions
+\begin{HRslide}{01   /   OPENVLA-OFT}{OFT thay đổi cách robot dự đoán hành động}{Báo cáo OpenVLA-OFT, 12/03/2026, trang 6--7}
+\HRthree{\HRpoint{01}{Giải mã song song}{Mô hình dự đoán cả chuỗi hành động trong một lần suy luận.}}{\HRpoint{02}{Hành động liên tục}{Mạng MLP dự đoán trực tiếp giá trị thực cho từng thành phần của hành động.}}{\HRpoint{03}{Hồi quy L1}{Mô hình học bằng cách giảm sai lệch tuyệt đối giữa dự đoán và hành động mẫu.}}
+\end{HRslide}
+% Giải thích từng thay đổi trước khi đối chiếu với OpenVLA.
+
+% 5 / comparison
+\begin{HRslide}{01   /   OPENVLA-OFT}{So sánh OpenVLA và OpenVLA-OFT}{Báo cáo OpenVLA-OFT, 12/03/2026, trang 6}
+\begingroup\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.68}\HRpt{8.3}
+\begin{tabularx}{\linewidth}{XXX}
+\HRtop{Thành phần} & \HRth{OpenVLA} & \HRth{OpenVLA-OFT}\\
+\rowcolor{black!4}Giải mã & Sinh từng token tuần tự & \HRcell{Dự đoán song song}\\
+Biểu diễn hành động & 256 mức cho mỗi chiều & \HRcell{Giá trị liên tục từ MLP}\\
+\rowcolor{black!4}Hàm mất mát & Cross-entropy & \HRcell{L1}\\
+\end{tabularx}\endgroup
+\end{HRslide}
+% Đọc theo hàng để thấy tác động của mỗi lựa chọn thiết kế.
+
+% 6 / figure
+\begin{HRslide}{01   /   OPENVLA-OFT}{Hai cách giải mã chuỗi hành động}{Báo cáo OpenVLA-OFT, 12/03/2026, trang 7}
+\HRimage[4.1cm]{assets/image9.png}\HRcaption{Ở bên phải, mô hình nhận các vị trí hành động trống và dự đoán đồng thời giá trị tại từng vị trí.}
+\end{HRslide}
+% Chỉ vào các vị trí đầu ra ở hai phía của hình.
+
+% 7 / divider
+\HRdivider{02   /   DỰ ĐOÁN CHUYỂN ĐỘNG}{PointZero}{Hoàn thiện quỹ đạo điểm trong không gian 3D}
+% Chuyển từ dự đoán hành động sang dự đoán chuyển động của vật thể.
+
+% 8 / input_output
+\begin{HRslide}{02   /   POINTZERO}{Từ vài quỹ đạo mẫu đến chuyển động toàn vật thể}{Duisterhof và cộng sự, PointZero (2026), hình 1}
+\HRimage[4.0cm]{assets/image1.png}\par\vspace{2mm}\HRpair[.48]{\HRlabel{ĐẦU VÀO}Một ảnh RGB-D và 1--3 quỹ đạo điểm 3D.}{\HRlabel{ĐẦU RA}Quỹ đạo của mọi điểm trong 10 khung hình.}
+\end{HRslide}
+% Theo dõi một điểm trên vật thể qua các khung hình.
+
+% 9 / architecture
+\begin{HRslide}{02   /   POINTZERO}{PointZero kết hợp ảnh và quỹ đạo như thế nào?}{Duisterhof và cộng sự, PointZero (2026), hình 2, mục 4}
+\HRpair[.64]{\HRimage[4.9cm]{assets/image2.png}}{\HRheading{Đặc trưng ảnh}DINOv2 trích xuất đặc trưng. Perceiver-IO nén chúng để giảm bộ nhớ.
+\par\vspace{5mm}
+\HRheading{Quỹ đạo điểm}Transformer kết hợp vị trí ban đầu với quỹ đạo mẫu để khử nhiễu dự đoán.}
+\end{HRslide}
+% Phân biệt đặc trưng ảnh với dữ liệu quỹ đạo dùng làm điều kiện.
+
+% 10 / dataset
+\begin{HRslide}{02   /   POINTZERO}{Dữ liệu mô phỏng và phép thử trên vật thật}{Duisterhof và cộng sự, PointZero (2026), hình 3, mục 4.2 và 5.5}
+\HRpair[.61]{\HRimage[4.9cm]{assets/image3.png}}{\HRmetric{2,9 triệu}{khung hình mô phỏng có nhãn quỹ đạo cho từng điểm.}
+\par\vspace{5mm}
+\HRmetric{124}{lượt tương tác với 14 vật thật để kiểm tra khả năng chuyển từ mô phỏng sang thực tế.}}
+\end{HRslide}
+% Nêu rõ đơn vị của tập huấn luyện và tập kiểm thử.
+
+% 11 / equation
+\begin{HRslide}{02   /   POINTZERO}{Kích thước của tensor quỹ đạo}{Duisterhof và cộng sự, PointZero (2026), hình 1}
+\HRpair[.48]{\HRheading{Quỹ đạo mẫu}\HRmath{A\in\mathbb{R}^{T\times N_a\times 3}}N$_a$ là số điểm có quỹ đạo đã biết.}{\HRheading{Quỹ đạo dự đoán}\HRmath{P\in\mathbb{R}^{T\times N_p\times 3}}N$_p$ là số điểm cần dự đoán.}
+\par\vspace{5mm}
+\HRcaption{T là số khung hình. Mỗi điểm có ba tọa độ không gian.}
+\end{HRslide}
+% So sánh số điểm đầu vào và đầu ra. Mỗi điểm có ba tọa độ.
+
+% 12 / results
+\begin{HRslide}{02   /   POINTZERO}{Sai số dự đoán trên sáu vật thể}{Duisterhof và cộng sự, PointZero (2026), bảng 2. Đơn vị MDE là cm, giá trị thấp hơn cho thấy sai số nhỏ hơn.}
+\HRpair[.61]{\begingroup\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.68}\HRpt{8.3}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}X}
+\HRtop{Vật thể} & \HRth{PGND} & \HRth{Từ đầu} & \HRth{Tinh chỉnh}\\
+\rowcolor{black!4}Bánh mì & 2,0 & 4,2 & \HRcell{1,5}\\
+Túi giấy & 1,6 & 4,2 & \HRcell{1,6}\\
+\rowcolor{black!4}Vải & 4,5 & 5,6 & \HRcell{4,0}\\
+Hộp & 2,2 & 3,7 & \HRcell{2,4}\\
+\rowcolor{black!4}Dây & 3,9 & 9,3 & \HRcell{3,3}\\
+Thú bông & 4,3 & 7,3 & \HRcell{3,9}\\
+\end{tabularx}\endgroup}{\HRmetric{4/6}{trường hợp có sai số thấp hơn PGND khi tinh chỉnh PointZero.}
+\par\vspace{5mm}
+Hai mô hình có cùng sai số trên túi giấy. PGND dự đoán tốt hơn trên hộp.}
+\end{HRslide}
+% PointZero-FT có sai số cao hơn PGND trên hộp và bằng PGND trên túi giấy.
+
+% 13 / gallery
+\begin{HRslide}{02   /   POINTZERO}{Thử nghiệm thao tác trên robot thật}{Duisterhof và cộng sự, PointZero (2026), video minh họa, trang 11}
+\HRpair[.48]{\HRimage[4cm]{assets/image5.png}\HRcaption{Thao tác với chiếc tất}}{\HRimage[4cm]{assets/image6.png}\HRcaption{Thao tác với tờ giấy}}
+\end{HRslide}
+% Hai ảnh là khung hình trích từ video. Không thể đánh giá tỉ lệ thành công chỉ từ ảnh.
+
+% 14 / training
+\begin{HRslide}{03   /   THÍ NGHIỆM PI0}{Huấn luyện Pi0 trên PushT}{ProjectXYaZ, báo cáo ngày 23/04/2026, trang 5}
+\HRpair[.61]{\HRimage[5cm]{assets/image8.png}}{\HRmetric{3.000}{bước huấn luyện trên PushT.}
+\par\vspace{5mm}
+Hàm mất mát giảm rõ nhất ở giai đoạn đầu. Cần đánh giá thêm tỉ lệ hoàn thành tác vụ của robot.}
+\end{HRslide}
+% Trục đỏ biểu diễn loss. Trục xanh biểu diễn tốc độ học.
+
+% 15 / discussion
+\begin{HRslide}{03   /   THÍ NGHIỆM PI0}{Kế hoạch thử nghiệm trên SO-101}{ProjectXYaZ, báo cáo ngày 23/04/2026, trang 6. Các câu hỏi dưới đây phục vụ thảo luận.}
+\HRpair[.48]{\HRheading{Thu thập dữ liệu}Nên đặt camera ở đâu để quan sát được cả vật thể và đầu kẹp trong suốt thao tác?}{\HRheading{Đánh giá tác vụ}Khi nào một lần đẩy được tính là thành công? Cần ghi lại những trường hợp thất bại nào?}
+\end{HRslide}
+% Thống nhất cách bố trí thí nghiệm trước khi thu dữ liệu.
+
+% 16 / closing
+\HRclose{Thank you!}{}
+% Mời người nghe đặt câu hỏi.
+\end{document}

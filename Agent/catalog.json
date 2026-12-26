@@ -1,0 +1,427 @@
+{
+  "welcome": {
+    "id": 1,
+    "name": "Chào mừng",
+    "fields": [],
+    "image_boxes": [],
+    "table_shape": [],
+    "required": [
+      "layout"
+    ]
+  },
+  "cover": {
+    "id": 2,
+    "name": "Bìa đề tài",
+    "fields": [
+      "title",
+      "subtitle",
+      "author",
+      "affiliation"
+    ],
+    "image_boxes": [],
+    "table_shape": [],
+    "required": [
+      "author",
+      "affiliation",
+      "layout",
+      "subtitle",
+      "title"
+    ]
+  },
+  "agenda": {
+    "id": 3,
+    "name": "Mục lục",
+    "fields": [
+      "section",
+      "title",
+      "source",
+      "number1",
+      "heading1",
+      "body1",
+      "number2",
+      "heading2",
+      "body2",
+      "number3",
+      "heading3",
+      "body3"
+    ],
+    "image_boxes": [],
+    "table_shape": [],
+    "required": [
+      "body2",
+      "body3",
+      "number1",
+      "number2",
+      "source",
+      "body1",
+      "layout",
+      "section",
+      "title",
+      "heading2",
+      "number3",
+      "heading3",
+      "heading1"
+    ]
+  },
+  "contributions": {
+    "id": 4,
+    "name": "Ba đóng góp",
+    "fields": [
+      "section",
+      "title",
+      "source",
+      "number1",
+      "heading1",
+      "body1",
+      "number2",
+      "heading2",
+      "body2",
+      "number3",
+      "heading3",
+      "body3"
+    ],
+    "image_boxes": [],
+    "table_shape": [],
+    "required": [
+      "body2",
+      "body3",
+      "number1",
+      "number2",
+      "source",
+      "body1",
+      "layout",
+      "section",
+      "title",
+      "heading2",
+      "number3",
+      "heading3",
+      "heading1"
+    ]
+  },
+  "comparison": {
+    "id": 5,
+    "name": "Bảng so sánh",
+    "fields": [
+      "section",
+      "title",
+      "source"
+    ],
+    "image_boxes": [],
+    "table_shape": [
+      4,
+      3
+    ],
+    "required": [
+      "source",
+      "section",
+      "table",
+      "layout",
+      "title"
+    ]
+  },
+  "figure": {
+    "id": 6,
+    "name": "Hình toàn chiều rộng",
+    "fields": [
+      "section",
+      "title",
+      "source",
+      "caption"
+    ],
+    "image_boxes": [
+      [
+        64,
+        184,
+        1152,
+        315
+      ]
+    ],
+    "table_shape": [],
+    "required": [
+      "source",
+      "section",
+      "images",
+      "caption",
+      "layout",
+      "title"
+    ]
+  },
+  "divider": {
+    "id": 7,
+    "name": "Chuyển phần",
+    "fields": [
+      "section",
+      "title",
+      "subtitle"
+    ],
+    "image_boxes": [],
+    "table_shape": [],
+    "required": [
+      "section",
+      "layout",
+      "subtitle",
+      "title"
+    ]
+  },
+  "input_output": {
+    "id": 8,
+    "name": "Hình và hai chú thích",
+    "fields": [
+      "section",
+      "title",
+      "source",
+      "heading1",
+      "body1",
+      "heading2",
+      "body2"
+    ],
+    "image_boxes": [
+      [
+        64,
+        165,
+        1152,
+        336
+      ]
+    ],
+    "table_shape": [],
+    "required": [
+      "body2",
+      "source",
+      "body1",
+      "layout",
+      "section",
+      "title",
+      "heading2",
+      "heading1",
+      "images"
+    ]
+  },
+  "architecture": {
+    "id": 9,
+    "name": "Kiến trúc và diễn giải",
+    "fields": [
+      "section",
+      "title",
+      "source",
+      "heading1",
+      "body1",
+      "heading2",
+      "body2"
+    ],
+    "image_boxes": [
+      [
+        60,
+        178,
+        749,
+        430
+      ]
+    ],
+    "table_shape": [],
+    "required": [
+      "body2",
+      "source",
+      "body1",
+      "layout",
+      "section",
+      "title",
+      "heading2",
+      "heading1",
+      "images"
+    ]
+  },
+  "dataset": {
+    "id": 10,
+    "name": "Dữ liệu và chỉ số",
+    "fields": [
+      "section",
+      "title",
+      "source",
+      "metric1",
+      "body1",
+      "metric2",
+      "body2"
+    ],
+    "image_boxes": [
+      [
+        64,
+        174,
+        720,
+        445
+      ]
+    ],
+    "table_shape": [],
+    "required": [
+      "body2",
+      "metric2",
+      "source",
+      "body1",
+      "metric1",
+      "layout",
+      "section",
+      "title",
+      "images"
+    ]
+  },
+  "equation": {
+    "id": 11,
+    "name": "Công thức",
+    "fields": [
+      "section",
+      "title",
+      "source",
+      "heading1",
+      "expression1",
+      "body1",
+      "heading2",
+      "expression2",
+      "body2",
+      "caption"
+    ],
+    "image_boxes": [],
+    "table_shape": [],
+    "required": [
+      "body2",
+      "source",
+      "expression1",
+      "body1",
+      "expression2",
+      "layout",
+      "section",
+      "title",
+      "heading2",
+      "heading1",
+      "caption"
+    ]
+  },
+  "results": {
+    "id": 12,
+    "name": "Kết quả định lượng",
+    "fields": [
+      "section",
+      "title",
+      "source",
+      "metric",
+      "body",
+      "caveat"
+    ],
+    "image_boxes": [],
+    "table_shape": [
+      7,
+      4
+    ],
+    "required": [
+      "source",
+      "metric",
+      "layout",
+      "section",
+      "title",
+      "body",
+      "caveat",
+      "table"
+    ]
+  },
+  "gallery": {
+    "id": 13,
+    "name": "Hai ảnh hoặc video",
+    "fields": [
+      "section",
+      "title",
+      "source",
+      "caption1",
+      "caption2"
+    ],
+    "image_boxes": [
+      [
+        64,
+        202,
+        560,
+        315
+      ],
+      [
+        656,
+        202,
+        560,
+        315
+      ]
+    ],
+    "table_shape": [],
+    "required": [
+      "caption2",
+      "source",
+      "layout",
+      "section",
+      "title",
+      "caption1",
+      "images"
+    ]
+  },
+  "training": {
+    "id": 14,
+    "name": "Tiến độ huấn luyện",
+    "fields": [
+      "section",
+      "title",
+      "source",
+      "metric",
+      "body",
+      "caveat"
+    ],
+    "image_boxes": [
+      [
+        60,
+        178,
+        729,
+        435
+      ]
+    ],
+    "table_shape": [],
+    "required": [
+      "source",
+      "metric",
+      "layout",
+      "section",
+      "title",
+      "body",
+      "caveat",
+      "images"
+    ]
+  },
+  "discussion": {
+    "id": 15,
+    "name": "Hai cột",
+    "fields": [
+      "section",
+      "title",
+      "source",
+      "heading1",
+      "body1",
+      "heading2",
+      "body2"
+    ],
+    "image_boxes": [],
+    "table_shape": [],
+    "required": [
+      "body2",
+      "source",
+      "body1",
+      "layout",
+      "section",
+      "title",
+      "heading2",
+      "heading1"
+    ]
+  },
+  "closing": {
+    "id": 16,
+    "name": "Kết thúc",
+    "fields": [
+      "title"
+    ],
+    "image_boxes": [],
+    "table_shape": [],
+    "required": [
+      "layout",
+      "title"
+    ]
+  }
+}
